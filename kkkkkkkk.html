@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduMentor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-blue:#071f53;
+      --secondary-blue:#0f2255;
+      --light-blue:#b0d1fc;
+      --dark-blue:#1e3a8a;
+      --green:#10b981;
+      --light-green:#dcfce7;
+      --purple:#8b5cf6;
+      --light-purple:#ede9fe;
+      --yellow:#f59e0b;
+      --gray-100:#f3f4f6;
+      --gray-200:#e5e7eb;
+      --gray-300:#d1d5db;
+      --gray-500:#6b7280;
+      --gray-600:#4b5563;
+      --gray-700:#374151;
+      --gray-900:#111827;
+      --white:#ffffff;
+      --danger:#ef4444;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter',sans-serif;background:var(--gray-100);color:var(--gray-700);line-height:1.6}
+
+    .container{max-width:1200px;margin:0 auto;padding:0 1rem}
+
+    header{background:linear-gradient(to right,var(--primary-blue),var(--secondary-blue));color:var(--white);position:sticky;top:0;z-index:100}
+    .header-container{display:flex;justify-content:space-between;align-items:center;padding:1rem}
+    .logo{display:flex;align-items:center;gap:.5rem}
+    .logo h1{font-size:1.25rem}
+    nav ul{display:flex;list-style:none;gap:1rem}
+    nav button{color:var(--white);background:none;border:none;font-weight:600;cursor:pointer;padding:.5rem;border-radius:.375rem}
+    nav button.active, nav button:hover{background:rgba(255,255,255,.15)}
+
+    .hero{background:linear-gradient(to right,var(--primary-blue),var(--secondary-blue));color:var(--white);padding:4rem 0;text-align:center}
+    .hero h2{font-size:2rem;margin-bottom:1rem}
+    .hero p{opacity:.95}
+
+    .btn{display:inline-block;padding:.75rem 1.25rem;border-radius:.5rem;font-weight:700;cursor:pointer;border:none;transition:.2s;margin:.5rem 0}
+    .btn-primary{background:var(--white);color:var(--primary-blue)}
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-secondary{background:transparent;color:var(--white);border:2px solid var(--white)}
+    .btn-secondary:hover{background:var(--white);color:var(--primary-blue);transform:translateY(-2px)}
+
+    .section{padding:2rem 0}
+    .section-title{text-align:center;font-size:1.5rem;color:var(--gray-900);margin-bottom:1.25rem}
+
+    .auth-container{display:flex;align-items:center;justify-content:center;min-height:70vh;padding:2rem 0}
+    .auth-form{background:var(--white);padding:2rem;border-radius:1rem;box-shadow:0 10px 25px rgba(0,0,0,.08);width:100%;max-width:480px}
+    .auth-form h2{font-size:1.5rem;color:var(--gray-900);margin-bottom:.5rem}
+    .auth-form p{color:var(--gray-600);margin-bottom:1rem}
+    .form-group{margin-bottom:1rem}
+    .form-group label{display:block;font-weight:600;margin-bottom:.4rem}
+    .form-control{width:100%;padding:.7rem;border:1px solid var(--gray-300);border-radius:.5rem;font-size:1rem}
+    .form-control:focus{outline:none;border-color:var(--primary-blue);box-shadow:0 0 0 3px rgba(7,31,83,.15)}
+    .form-control.error{border-color:var(--danger)}
+    .error-text{color:var(--danger);font-size:.9rem;margin-top:.4rem;display:none}
+
+    .checkbox-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+    .submit-btn{width:100%;padding:.8rem;border:none;border-radius:.5rem;font-weight:700;cursor:pointer}
+    .submit-btn.primary{background:var(--primary-blue);color:var(--white)}
+    .submit-btn.primary:hover{background:var(--secondary-blue)}
+
+    .role-selector{display:flex;border:1px solid var(--gray-200);border-radius:.5rem;overflow:hidden;margin-bottom:1rem}
+    .role-btn{flex:1;padding:.6rem;border:none;background:var(--gray-100);font-weight:700;cursor:pointer}
+    .role-btn.active{background:var(--primary-blue);color:var(--white)}
+
+    .dashboard-header{background:var(--white);box-shadow:0 2px 4px rgba(0,0,0,.05);padding:1rem 0;margin-bottom:1.5rem}
+    .dashboard-header-content{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+    .role-badge{background:var(--light-blue);color:var(--primary-blue);padding:.4rem .8rem;border-radius:9999px;font-weight:700}
+
+    .stats-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:1.5rem}
+    .stat-card{background:var(--white);padding:1rem;border-radius:1rem;box-shadow:0 4px 6px rgba(0,0,0,.05);display:flex;gap:1rem;align-items:center}
+    .stat-icon{width:2.5rem;height:2.5rem;border-radius:50%;display:flex;align-items:center;justify-content:center}
+    .stat-icon.blue{background:var(--light-blue)}
+    .stat-icon.green{background:var(--light-green)}
+    .stat-icon.purple{background:var(--light-purple)}
+    .stat-info .label{font-size:.9rem;color:var(--gray-600)}
+    .stat-info .value{font-size:1.25rem;color:var(--gray-900);font-weight:700}
+
+    .section-card{background:var(--white);border-radius:1rem;box-shadow:0 4px 6px rgba(0,0,0,.05);margin-bottom:1.5rem}
+    .section-card-header{padding:1rem;border-bottom:1px solid var(--gray-200)}
+    .section-card-body{padding:1rem}
+
+    .mentors-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+    .mentor-card{border:1px solid var(--gray-200);border-radius:1rem;padding:1rem;transition:.2s}
+    .mentor-card:hover{box-shadow:0 10px 25px rgba(0,0,0,.08);transform:translateY(-2px)}
+    .mentor-header{display:flex;align-items:center;gap:.8rem;margin-bottom:.6rem}
+    .mentor-avatar{width:3rem;height:3rem;border-radius:50%;background:var(--light-blue);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--primary-blue)}
+    .mentor-info h4{font-size:1rem;color:var(--gray-900)}
+    .mentor-bio{font-size:.95rem;color:var(--gray-700);margin:.4rem 0 .8rem}
+    .mentor-meta{display:flex;justify-content:space-between;color:var(--gray-500);font-size:.9rem;margin-bottom:.6rem}
+    .match-btn{width:100%;padding:.7rem;background:var(--primary-blue);color:#fff;border:none;border-radius:.5rem;font-weight:700;cursor:pointer}
+
+    .back-btn{background:none;border:none;color:var(--primary-blue);font-weight:700;cursor:pointer;margin:1rem 0}
+
+    @media (max-width:768px){
+      nav ul{display:none}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-container">
+    <div class="logo">
+      <h1>EduMentor</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><button id="nav-home" class="active">Home</button></li>
+        <li><button id="nav-login">Login</button></li>
+        <li><button id="nav-register">Register</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+  <!-- Home -->
+  <section id="home-view" class="view" style="display:block">
+    <div class="hero">
+      <div class="container">
+        <h2>Mentorship for Students</h2>
+        <p>Connect with verified professionals. Set goals. Track progress.</p>
+        <button class="btn btn-primary" id="get-started-btn">Create Account</button>
+        <button class="btn btn-secondary" id="go-login-btn">Sign In</button>
+      </div>
+    </div>
+    <div class="section">
+      <div class="container">
+        <h3 class="section-title">What you can do</h3>
+        <div class="stats-cards">
+          <div class="stat-card">
+            <div class="stat-icon blue"></div>
+            <div class="stat-info">
+              <div class="label">Mentors available</div>
+              <div class="value">4</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green"></div>
+            <div class="stat-info">
+              <div class="label">Active students</div>
+              <div class="value">1</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple"></div>
+            <div class="stat-info">
+              <div class="label">Messages today</div>
+              <div class="value">0</div>
+            </div>
+          </div>
+        </div>
+        <div class="section-card">
+          <div class="section-card-header">
+            <h3>How it works</h3>
+          </div>
+          <div class="section-card-body">
+            <ol>
+              <li>Create an account.</li>
+              <li>Complete your profile.</li>
+              <li>Pick a mentor and request match.</li>
+              <li>Start your sessions.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login -->
+  <section id="login-view" class="view" style="display:none">
+    <div class="auth-container">
+      <div class="auth-form">
+        <h2>Sign in</h2>
+        <p>Use your email and password.</p>
+
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" class="form-control" autocomplete="username" />
+          <div class="error-text" id="login-email-error">Enter your email</div>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-control" autocomplete="current-password" />
+          <div class="error-text" id="login-password-error">Enter your password</div>
+        </div>
+
+        <div class="checkbox-row">
+          <label><input type="checkbox" id="remember-me"> Remember me</label>
+          <button type="button" id="forgot-btn" style="background:none;border:none;color:var(--primary-blue);cursor:pointer">Forgot?</button>
+        </div>
+
+        <button class="submit-btn primary" id="login-mentee-btn">Sign in as Student</button>
+        <button class="submit-btn primary" id="login-mentor-btn" style="margin-top:.6rem">Sign in as Mentor</button>
+
+        <p style="text-align:center;margin-top:1rem">No account?
+          <button id="go-to-register" style="background:none;border:none;color:var(--primary-blue);font-weight:700;cursor:pointer">Register</button>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Register -->
+  <section id="register-view" class="view" style="display:none">
+    <div class="auth-container">
+      <div class="auth-form">
+        <h2>Create account</h2>
+        <p>Choose your role and fill the form.</p>
+
+        <div class="role-selector">
+          <button class="role-btn active" id="register-mentee-btn">Student</button>
+          <button class="role-btn" id="register-mentor-btn">Mentor</button>
+        </div>
+
+        <div class="form-group">
+          <label for="register-name">Full name *</label>
+          <input type="text" id="register-name" class="form-control"/>
+          <div class="error-text" id="error-name">Enter your full name</div>
+        </div>
+
+        <div class="form-group">
+          <label for="register-email">Email *</label>
+          <input type="email" id="register-email" class="form-control"/>
+          <div class="error-text" id="error-email">Enter a valid email</div>
+        </div>
+
+        <div class="form-group">
+          <label for="register-phone">Phone *</label>
+          <input type="tel" id="register-phone" class="form-control"/>
+          <div class="error-text" id="error-phone">Enter your phone number</div>
+        </div>
+
+        <div class="form-group">
+          <label for="register-password">Password *</label>
+          <input type="password" id="register-password" class="form-control"/>
+          <div class="error-text" id="error-password">Min 6 characters</div>
+        </div>
+
+        <div class="form-group">
+          <label for="register-confirm-password">Confirm password *</label>
+          <input type="password" id="register-confirm-password" class="form-control"/>
+          <div class="error-text" id="error-confirm-password">Passwords must match</div>
+        </div>
+
+        <div class="form-group" id="institution-field">
+          <label for="register-institution">Institution *</label>
+          <input type="text" id="register-institution" class="form-control"/>
+          <div class="error-text" id="error-institution">Enter your institution</div>
+        </div>
+
+        <div class="form-group" id="expertise-field" style="display:none">
+          <label for="register-expertise">Expertise *</label>
+          <input type="text" id="register-expertise" class="form-control"/>
+          <div class="error-text" id="error-expertise">Enter your field</div>
+        </div>
+
+        <button class="submit-btn primary" id="register-submit-btn">Create account</button>
+
+        <p style="text-align:center;margin-top:1rem">Have an account?
+          <button id="go-to-login" style="background:none;border:none;color:var(--primary-blue);font-weight:700;cursor:pointer">Sign in</button>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dashboard-view" class="view" style="display:none">
+    <div class="dashboard-header">
+      <div class="container">
+        <div class="dashboard-header-content">
+          <div>
+            <h2>Welcome, <span id="user-name">User</span></h2>
+            <p id="user-institution" style="margin-top:.2rem">Profile</p>
+          </div>
+          <div class="role-badge" id="user-role-badge">Role</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="stats-cards">
+        <div class="stat-card">
+          <div class="stat-icon blue"></div>
+          <div class="stat-info">
+            <div class="label">Mentors available</div>
+            <div class="value" id="mentors-count">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"></div>
+          <div class="stat-info">
+            <div class="label">Matches</div>
+            <div class="value" id="matches-count">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple"></div>
+          <div class="stat-info">
+            <div class="label">Messages</div>
+            <div class="value">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-card-header">
+          <h3>Find a mentor</h3>
+        </div>
+        <div class="section-card-body">
+          <div class="mentors-grid" id="mentors-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Matched -->
+  <section id="matched-view" class="view" style="display:none">
+    <div class="container">
+      <button class="back-btn" id="back-to-dashboard">← Back to dashboard</button>
+      <div class="section-card">
+        <div class="section-card-body" style="text-align:center">
+          <h3>Match confirmed</h3>
+          <p>You matched with <strong id="matched-mentor-name"></strong> (<span id="matched-mentor-expertise"></span>).</p>
+          <div style="margin-top:1rem">
+            <button class="btn btn-primary" id="go-to-dashboard-btn">Go to dashboard</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Simple store
+  const mentors = [
+    { id:1, name:'Dr. Ama Mensah', expertise:'Medicine', bio:'Physician. 15 years experience.', rating:4.8, matches:24 },
+    { id:2, name:'Kwame Osei', expertise:'Engineering', bio:'Senior Mechanical Engineer.', rating:4.6, matches:18 },
+    { id:3, name:'Prof. Esi Asare', expertise:'Education', bio:'Curriculum specialist.', rating:4.9, matches:32 },
+    { id:4, name:'Nana Yaw Boateng', expertise:'Technology', bio:'Software developer.', rating:4.7, matches:28 }
+  ];
+
+  // View helpers
+  const views = ['home','login','register','dashboard','matched'];
+  function showView(name){
+    views.forEach(v=>{
+      const el = document.getElementById(`${v}-view`);
+      if(el) el.style.display = v===name ? 'block' : 'none';
+    });
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    const navBtn = document.getElementById(`nav-${name}`);
+    if(navBtn) navBtn.classList.add('active');
+  }
+
+  // DOM
+  const navHomeBtn = document.getElementById('nav-home');
+  const navLoginBtn = document.getElementById('nav-login');
+  const navRegisterBtn = document.getElementById('nav-register');
+  const getStartedBtn = document.getElementById('get-started-btn');
+  const goLoginBtn = document.getElementById('go-login-btn');
+
+  const loginEmail = document.getElementById('login-email');
+  const loginPassword = document.getElementById('login-password');
+  const loginEmailError = document.getElementById('login-email-error');
+  const loginPasswordError = document.getElementById('login-password-error');
+  const loginMenteeBtn = document.getElementById('login-mentee-btn');
+  const loginMentorBtn = document.getElementById('login-mentor-btn');
+  const goToRegister = document.getElementById('go-to-register');
+
+  const regMenteeBtn = document.getElementById('register-mentee-btn');
+  const regMentorBtn = document.getElementById('register-mentor-btn');
+  const regName = document.getElementById('register-name');
+  const regEmail = document.getElementById('register-email');
+  const regPhone = document.getElementById('register-phone');
+  const regPassword = document.getElementById('register-password');
+  const regConfirm = document.getElementById('register-confirm-password');
+  const regInstitution = document.getElementById('register-institution');
+  const regExpertise = document.getElementById('register-expertise');
+  const regInstitutionField = document.getElementById('institution-field');
+  const regExpertiseField = document.getElementById('expertise-field');
+  const regSubmit = document.getElementById('register-submit-btn');
+  const goToLogin = document.getElementById('go-to-login');
+
+  const userNameEl = document.getElementById('user-name');
+  const userInstitutionEl = document.getElementById('user-institution');
+  const userRoleBadge = document.getElementById('user-role-badge');
+  const mentorsCount = document.getElementById('mentors-count');
+  const mentorsGrid = document.getElementById('mentors-grid');
+  const matchedMentorName = document.getElementById('matched-mentor-name');
+  const matchedMentorExpertise = document.getElementById('matched-mentor-expertise');
+  const backToDashboardBtn = document.getElementById('back-to-dashboard');
+  const goToDashboardBtn = document.getElementById('go-to-dashboard-btn');
+
+  // State
+  let role = 'mentee';
+  let currentUser = null;
+
+  // Nav
+  navHomeBtn.addEventListener('click', ()=>showView('home'));
+  navLoginBtn.addEventListener('click', ()=>showView('login'));
+  navRegisterBtn.addEventListener('click', ()=>showView('register'));
+  getStartedBtn.addEventListener('click', ()=>showView('register'));
+  goLoginBtn.addEventListener('click', ()=>showView('login'));
+  goToRegister.addEventListener('click', ()=>showView('register'));
+  goToLogin.addEventListener('click', ()=>showView('login'));
+
+  // Register role toggle
+  regMenteeBtn.addEventListener('click', ()=>{
+    role='mentee';
+    regMenteeBtn.classList.add('active');
+    regMentorBtn.classList.remove('active');
+    regInstitutionField.style.display='block';
+    regExpertiseField.style.display='none';
+  });
+  regMentorBtn.addEventListener('click', ()=>{
+    role='mentor';
+    regMentorBtn.classList.add('active');
+    regMenteeBtn.classList.remove('active');
+    regInstitutionField.style.display='none';
+    regExpertiseField.style.display='block';
+  });
+
+  // Validators
+  const emailRx = /\S+@\S+\.\S+/;
+
+  function setError(inputEl, errorEl, show){
+    if(show){
+      inputEl.classList.add('error');
+      errorEl.style.display='block';
+    } else {
+      inputEl.classList.remove('error');
+      errorEl.style.display='none';
+    }
+  }
+
+  function validateLogin(){
+    const eEmpty = !loginEmail.value.trim();
+    const pEmpty = !loginPassword.value.trim();
+    setError(loginEmail, loginEmailError, eEmpty);
+    setError(loginPassword, loginPasswordError, pEmpty);
+    return !(eEmpty || pEmpty);
+  }
+
+  function validateRegister(){
+    let ok = true;
+
+    const nameErr = !regName.value.trim();
+    const emailErr = !emailRx.test(regEmail.value.trim());
+    const phoneErr = !regPhone.value.trim();
+    const passErr = regPassword.value.length < 6;
+    const matchErr = regPassword.value !== regConfirm.value;
+    const instErr = role==='mentee' && !regInstitution.value.trim();
+    const expErr = role==='mentor' && !regExpertise.value.trim();
+
+    setError(regName, document.getElementById('error-name'), nameErr); ok = ok && !nameErr;
+    setError(regEmail, document.getElementById('error-email'), emailErr); ok = ok && !emailErr;
+    setError(regPhone, document.getElementById('error-phone'), phoneErr); ok = ok && !phoneErr;
+    setError(regPassword, document.getElementById('error-password'), passErr); ok = ok && !passErr;
+    setError(regConfirm, document.getElementById('error-confirm-password'), matchErr); ok = ok && !matchErr;
+
+    if(role==='mentee'){
+      setError(regInstitution, document.getElementById('error-institution'), instErr); ok = ok && !instErr;
+    }
+    if(role==='mentor'){
+      setError(regExpertise, document.getElementById('error-expertise'), expErr); ok = ok && !expErr;
+    }
+    return ok;
+  }
+
+  // Login actions (block when empty)
+  loginMenteeBtn.addEventListener('click', ()=>{
+    if(!validateLogin()) return; // stop if empty
+    currentUser = {
+      id: Date.now(),
+      name: 'Student User',
+      role: 'mentee',
+      institution: 'Your Institution'
+    };
+    enterDashboard();
+  });
+
+  loginMentorBtn.addEventListener('click', ()=>{
+    if(!validateLogin()) return; // stop if empty
+    currentUser = {
+      id: Date.now(),
+      name: 'Mentor User',
+      role: 'mentor',
+      institution: 'Professional Mentor'
+    };
+    enterDashboard();
+  });
+
+  // Register action
+  regSubmit.addEventListener('click', ()=>{
+    if(!validateRegister()) return;
+    currentUser = {
+      id: Date.now(),
+      name: regName.value.trim(),
+      role,
+      institution: role==='mentee' ? regInstitution.value.trim() : 'Professional Mentor',
+      expertise: role==='mentor' ? regExpertise.value.trim() : ''
+    };
+    // clear form
+    [regName,regEmail,regPhone,regPassword,regConfirm,regInstitution,regExpertise].forEach(i=>i.value='');
+    enterDashboard();
+  });
+
+  function enterDashboard(){
+    userNameEl.textContent = currentUser.name;
+    userInstitutionEl.textContent = currentUser.institution || 'Profile';
+    userRoleBadge.textContent = `Role: ${currentUser.role==='mentor'?'Mentor':'Student'}`;
+    mentorsCount.textContent = mentors.length;
+    renderMentors();
+    showView('dashboard');
+  }
+
+  function renderMentors(){
+    mentorsGrid.innerHTML = '';
+    mentors.forEach(m=>{
+      const card = document.createElement('div');
+      card.className='mentor-card';
+      card.innerHTML = `
+        <div class="mentor-header">
+          <div class="mentor-avatar">${m.name.split(' ').map(n=>n[0]).join('').slice(0,2)}</div>
+          <div class="mentor-info">
+            <h4>${m.name}</h4>
+            <div>${m.expertise}</div>
+          </div>
+        </div>
+        <p class="mentor-bio">${m.bio}</p>
+        <div class="mentor-meta">
+          <div>Rating ${m.rating}</div>
+          <div>${m.matches} matches</div>
+        </div>
+        <button class="match-btn" data-id="${m.id}">Request mentorship</button>
+      `;
+      mentorsGrid.appendChild(card);
+    });
+    mentorsGrid.querySelectorAll('.match-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const id = Number(btn.getAttribute('data-id'));
+        const mm = mentors.find(x=>x.id===id);
+        matchedMentorName.textContent = mm.name;
+        matchedMentorExpertise.textContent = mm.expertise;
+        showView('matched');
+        // update matches count
+        const matchesCount = document.getElementById('matches-count');
+        matchesCount.textContent = String(Number(matchesCount.textContent)+1);
+      });
+    });
+  }
+
+  // Matched view actions
+  backToDashboardBtn.addEventListener('click', ()=>showView('dashboard'));
+  goToDashboardBtn.addEventListener('click', ()=>showView('dashboard'));
+
+  // Forgot (demo)
+  document.getElementById('forgot-btn').addEventListener('click', ()=>{
+    alert('Password reset link would be sent to your email in a real app.');
+  });
+</script>
+</body>
+</html>
